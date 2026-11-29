@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" font-family="Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1400" height="800" fill="#ffffff"/>
+<text x="700" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#111827">CINEVAULT DATABASE SCHEMA</text>
+<rect x="40" y="80" width="320" height="338" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+<path d="M40,118 V90 a10,10 0 0 1 10,-10 H350 a10,10 0 0 1 10,10 V118 Z" fill="#bfd3ec" stroke="#374151" stroke-width="1.5"/>
+<text x="200.0" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">users</text>
+<text x="52" y="138.0" font-size="13" font-weight="700" fill="#c9961a">PK</text>
+<text x="108" y="138.0" font-size="14.5" font-weight="600" fill="#111827" text-decoration="underline">id</text>
+<text x="348" y="138.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="40" x2="360" y1="148" y2="148" stroke="#e5e7eb"/>
+<text x="52" y="168.0" font-size="13" font-weight="700" fill="#c9961a">UK</text>
+<text x="108" y="168.0" font-size="14.5" font-weight="600" fill="#111827">username</text>
+<text x="348" y="168.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="40" x2="360" y1="178" y2="178" stroke="#e5e7eb"/>
+<text x="52" y="198.0" font-size="13" font-weight="700" fill="#c9961a">UK</text>
+<text x="108" y="198.0" font-size="14.5" font-weight="600" fill="#111827">email</text>
+<text x="348" y="198.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="40" x2="360" y1="208" y2="208" stroke="#e5e7eb"/>
+<text x="52" y="228.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="228.0" font-size="14.5" font-weight="400" fill="#111827">password_hash</text>
+<text x="348" y="228.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="40" x2="360" y1="238" y2="238" stroke="#e5e7eb"/>
+<text x="52" y="258.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="258.0" font-size="14.5" font-weight="400" fill="#111827">role</text>
+<text x="348" y="258.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar (Role)</text>
+<line x1="40" x2="360" y1="268" y2="268" stroke="#e5e7eb"/>
+<text x="52" y="288.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="288.0" font-size="14.5" font-weight="400" fill="#111827">profile_photo_url</text>
+<text x="348" y="288.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="40" x2="360" y1="298" y2="298" stroke="#e5e7eb"/>
+<text x="52" y="318.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="318.0" font-size="14.5" font-weight="400" fill="#111827">reset_token</text>
+<text x="348" y="318.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="40" x2="360" y1="328" y2="328" stroke="#e5e7eb"/>
+<text x="52" y="348.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="348.0" font-size="14.5" font-weight="400" fill="#111827">reset_token_expiry</text>
+<text x="348" y="348.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<line x1="40" x2="360" y1="358" y2="358" stroke="#e5e7eb"/>
+<text x="52" y="378.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="378.0" font-size="14.5" font-weight="400" fill="#111827">created_at</text>
+<text x="348" y="378.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<line x1="40" x2="360" y1="388" y2="388" stroke="#e5e7eb"/>
+<text x="52" y="408.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="108" y="408.0" font-size="14.5" font-weight="400" fill="#111827">updated_at</text>
+<text x="348" y="408.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<rect x="520" y="80" width="340" height="308" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+<path d="M520,118 V90 a10,10 0 0 1 10,-10 H850 a10,10 0 0 1 10,10 V118 Z" fill="#bfd3ec" stroke="#374151" stroke-width="1.5"/>
+<text x="690.0" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">watched_items</text>
+<text x="532" y="138.0" font-size="13" font-weight="700" fill="#c9961a">PK</text>
+<text x="588" y="138.0" font-size="14.5" font-weight="600" fill="#111827" text-decoration="underline">id</text>
+<text x="848" y="138.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="520" x2="860" y1="148" y2="148" stroke="#e5e7eb"/>
+<text x="532" y="168.0" font-size="13" font-weight="700" fill="#2563eb">FK</text>
+<text x="588" y="168.0" font-size="14.5" font-weight="600" fill="#111827">user_id</text>
+<text x="848" y="168.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="520" x2="860" y1="178" y2="178" stroke="#e5e7eb"/>
+<text x="532" y="198.0" font-size="13" font-weight="700" fill="#2563eb">FK</text>
+<text x="588" y="198.0" font-size="14.5" font-weight="600" fill="#111827">movie_id</text>
+<text x="848" y="198.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="520" x2="860" y1="208" y2="208" stroke="#e5e7eb"/>
+<text x="532" y="228.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="228.0" font-size="14.5" font-weight="400" fill="#111827">status</text>
+<text x="848" y="228.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar (WatchStatus)</text>
+<line x1="520" x2="860" y1="238" y2="238" stroke="#e5e7eb"/>
+<text x="532" y="258.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="258.0" font-size="14.5" font-weight="400" fill="#111827">my_rating</text>
+<text x="848" y="258.0" text-anchor="end" font-size="14" fill="#4b5563">Double</text>
+<line x1="520" x2="860" y1="268" y2="268" stroke="#e5e7eb"/>
+<text x="532" y="288.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="288.0" font-size="14.5" font-weight="400" fill="#111827">review</text>
+<text x="848" y="288.0" text-anchor="end" font-size="14" fill="#4b5563">Text</text>
+<line x1="520" x2="860" y1="298" y2="298" stroke="#e5e7eb"/>
+<text x="532" y="318.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="318.0" font-size="14.5" font-weight="400" fill="#111827">created_at</text>
+<text x="848" y="318.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<line x1="520" x2="860" y1="328" y2="328" stroke="#e5e7eb"/>
+<text x="532" y="348.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="348.0" font-size="14.5" font-weight="400" fill="#111827">updated_at</text>
+<text x="848" y="348.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<line x1="520" x2="860" y1="358" y2="358" stroke="#e5e7eb"/>
+<text x="532" y="378.0" font-size="13" font-weight="700" fill="#6b7280">UQ</text>
+<text x="588" y="378.0" font-size="14.5" font-weight="600" fill="#111827">(user_id, movie_id)</text>
+<text x="848" y="378.0" text-anchor="end" font-size="14" fill="#4b5563"></text>
+<rect x="1020" y="80" width="320" height="338" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+<path d="M1020,118 V90 a10,10 0 0 1 10,-10 H1330 a10,10 0 0 1 10,10 V118 Z" fill="#bfd3ec" stroke="#374151" stroke-width="1.5"/>
+<text x="1180.0" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">movies</text>
+<text x="1032" y="138.0" font-size="13" font-weight="700" fill="#c9961a">PK</text>
+<text x="1088" y="138.0" font-size="14.5" font-weight="600" fill="#111827" text-decoration="underline">id</text>
+<text x="1328" y="138.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="1020" x2="1340" y1="148" y2="148" stroke="#e5e7eb"/>
+<text x="1032" y="168.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="168.0" font-size="14.5" font-weight="400" fill="#111827">title</text>
+<text x="1328" y="168.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="1020" x2="1340" y1="178" y2="178" stroke="#e5e7eb"/>
+<text x="1032" y="198.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="198.0" font-size="14.5" font-weight="400" fill="#111827">description</text>
+<text x="1328" y="198.0" text-anchor="end" font-size="14" fill="#4b5563">Text</text>
+<line x1="1020" x2="1340" y1="208" y2="208" stroke="#e5e7eb"/>
+<text x="1032" y="228.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="228.0" font-size="14.5" font-weight="400" fill="#111827">release_date</text>
+<text x="1328" y="228.0" text-anchor="end" font-size="14" fill="#4b5563">Date</text>
+<line x1="1020" x2="1340" y1="238" y2="238" stroke="#e5e7eb"/>
+<text x="1032" y="258.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="258.0" font-size="14.5" font-weight="400" fill="#111827">duration_minutes</text>
+<text x="1328" y="258.0" text-anchor="end" font-size="14" fill="#4b5563">Int</text>
+<line x1="1020" x2="1340" y1="268" y2="268" stroke="#e5e7eb"/>
+<text x="1032" y="288.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="288.0" font-size="14.5" font-weight="400" fill="#111827">poster_url</text>
+<text x="1328" y="288.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="1020" x2="1340" y1="298" y2="298" stroke="#e5e7eb"/>
+<text x="1032" y="318.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="318.0" font-size="14.5" font-weight="400" fill="#111827">trailer_url</text>
+<text x="1328" y="318.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="1020" x2="1340" y1="328" y2="328" stroke="#e5e7eb"/>
+<text x="1032" y="348.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="348.0" font-size="14.5" font-weight="400" fill="#111827">average_rating</text>
+<text x="1328" y="348.0" text-anchor="end" font-size="14" fill="#4b5563">Double</text>
+<line x1="1020" x2="1340" y1="358" y2="358" stroke="#e5e7eb"/>
+<text x="1032" y="378.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="378.0" font-size="14.5" font-weight="400" fill="#111827">created_at</text>
+<text x="1328" y="378.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<line x1="1020" x2="1340" y1="388" y2="388" stroke="#e5e7eb"/>
+<text x="1032" y="408.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="1088" y="408.0" font-size="14.5" font-weight="400" fill="#111827">updated_at</text>
+<text x="1328" y="408.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<rect x="520" y="560" width="340" height="188" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+<path d="M520,598 V570 a10,10 0 0 1 10,-10 H850 a10,10 0 0 1 10,10 V598 Z" fill="#bfd3ec" stroke="#374151" stroke-width="1.5"/>
+<text x="690.0" y="585" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">genres</text>
+<text x="532" y="618.0" font-size="13" font-weight="700" fill="#c9961a">PK</text>
+<text x="588" y="618.0" font-size="14.5" font-weight="600" fill="#111827" text-decoration="underline">id</text>
+<text x="848" y="618.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="520" x2="860" y1="628" y2="628" stroke="#e5e7eb"/>
+<text x="532" y="648.0" font-size="13" font-weight="700" fill="#c9961a">UK</text>
+<text x="588" y="648.0" font-size="14.5" font-weight="600" fill="#111827">name</text>
+<text x="848" y="648.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="520" x2="860" y1="658" y2="658" stroke="#e5e7eb"/>
+<text x="532" y="678.0" font-size="13" font-weight="700" fill="#c9961a">UK</text>
+<text x="588" y="678.0" font-size="14.5" font-weight="600" fill="#111827">slug</text>
+<text x="848" y="678.0" text-anchor="end" font-size="14" fill="#4b5563">Varchar</text>
+<line x1="520" x2="860" y1="688" y2="688" stroke="#e5e7eb"/>
+<text x="532" y="708.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="708.0" font-size="14.5" font-weight="400" fill="#111827">created_at</text>
+<text x="848" y="708.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<line x1="520" x2="860" y1="718" y2="718" stroke="#e5e7eb"/>
+<text x="532" y="738.0" font-size="13" font-weight="700" fill="#000"></text>
+<text x="588" y="738.0" font-size="14.5" font-weight="400" fill="#111827">updated_at</text>
+<text x="848" y="738.0" text-anchor="end" font-size="14" fill="#4b5563">Timestamp</text>
+<rect x="1020" y="560" width="320" height="98" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+<path d="M1020,598 V570 a10,10 0 0 1 10,-10 H1330 a10,10 0 0 1 10,10 V598 Z" fill="#bfd3ec" stroke="#374151" stroke-width="1.5"/>
+<text x="1180.0" y="585" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">movie_genres</text>
+<text x="1032" y="618.0" font-size="13" font-weight="700" fill="#2563eb">PK, FK</text>
+<text x="1088" y="618.0" font-size="14.5" font-weight="600" fill="#111827" text-decoration="underline">movie_id</text>
+<text x="1328" y="618.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<line x1="1020" x2="1340" y1="628" y2="628" stroke="#e5e7eb"/>
+<text x="1032" y="648.0" font-size="13" font-weight="700" fill="#2563eb">PK, FK</text>
+<text x="1088" y="648.0" font-size="14.5" font-weight="600" fill="#111827" text-decoration="underline">genre_id</text>
+<text x="1328" y="648.0" text-anchor="end" font-size="14" fill="#4b5563">BigInt</text>
+<path d="M360,133.0 H440 V163.0 H520" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="378" y="125.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1</text>
+<text x="502" y="155.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">N</text>
+<path d="M1020,133.0 H940 V193.0 H860" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="1002" y="125.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1</text>
+<text x="878" y="185.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">N</text>
+<path d="M1180,418 V560" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="1196" y="438" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1</text>
+<text x="1196" y="548" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">N</text>
+<path d="M860,613.0 H940 V643.0 H1020" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="878" y="605.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1</text>
+<text x="1002" y="635.0" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">N</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxYjZlODA1My1kYTQyLTQwMWItYWM0NS05NThmNGYzMjI5ZmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFILEvwP79sJw1hy0J1WEL0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2YzI0MzMyNC1kMWJhLTQxZDUtYmUxYy1kNTEzYzY0ZjgwMjlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo5OGRtHgBCqWjLAI5T71SfAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggain9FirH++EVoRFcXPjy1xTyMAShscRYH8PQKQLOw0GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOfmtz2r4uaMVbw+GhGqmIkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICBRDd5SCOXNiBknWeCMg9RMJg+wwQj8Fdo3dnqp4NZlZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTj0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFiNmU4MDUzLWRhNDItNDAxYi1hYzQ1LTk1OGY0ZjMyMjlmZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBhNWFjMzg3LWExYjYtNDJiNy1iZjI1LTE3N2M5OWE1MWMzMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBqKf0WKsf74RWhEVxc+PLXFPIwBKGxxFgfw9ApAs7DQaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTRG2yqQ5dpPtwyP8XCx44Cs7AN3zcUQ9nmo6oaUJaQuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6adDsXdZfjrTKI2hqomEVG26Gv0jM1MdkSr0WtyIyap0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQI2CmoWVSILxhAM1fth3fd2V6NZMebA7GlyZgmf3XJiXY4BywD8lWA9mMe1bKaAQYo4UwenJi37gBUWBm0r+sPA=</c2pa:manifest></metadata></svg>
