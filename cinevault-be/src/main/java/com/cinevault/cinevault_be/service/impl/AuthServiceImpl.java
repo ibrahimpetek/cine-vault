@@ -9,6 +9,7 @@ import com.cinevault.cinevault_be.dtos.response.UserResponse;
 import com.cinevault.cinevault_be.entity.User;
 import com.cinevault.cinevault_be.exceptions.BusinessRuleException;
 import com.cinevault.cinevault_be.exceptions.DuplicateResourceException;
+import com.cinevault.cinevault_be.exceptions.InvalidCredentialsException;
 import com.cinevault.cinevault_be.exceptions.ResourceNotFoundException;
 import com.cinevault.cinevault_be.mapper.UserMapper;
 import com.cinevault.cinevault_be.repository.UserRepository;
@@ -58,10 +59,10 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public AuthResponse login(LoginRequest request) {
         User user = findActiveUser(request.getIdentifier())
-                .orElseThrow(() -> new BusinessRuleException("Geçersiz kullanıcı bilgileri veya şifre"));
+                .orElseThrow(() -> new InvalidCredentialsException("Geçersiz kullanıcı bilgileri veya şifre"));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
-            throw new BusinessRuleException("Geçersiz kullanıcı bilgileri veya şifre");
+            throw new InvalidCredentialsException("Geçersiz kullanıcı bilgileri veya şifre");
         }
 
         String token = generateTokenForUser(user);
