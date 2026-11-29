@@ -46,12 +46,14 @@ public class LibraryServiceImpl implements LibraryService {
 
         WatchedItem saved = watchedItemRepository.save(item);
         recalculateMovieAverageRating(movie);
+
         return watchedItemMapper.toResponse(saved);
     }
 
     @Override
     public List<WatchedItemResponse> getUserLibrary(String usernameOrEmail, WatchStatus status) {
         User user = findActiveUser(usernameOrEmail);
+
         List<WatchedItem> items = status != null
                 ? watchedItemRepository.findByUser_IdAndStatusAndDeletedFalse(user.getId(), status)
                 : watchedItemRepository.findByUser_IdAndDeletedFalse(user.getId());
@@ -64,6 +66,7 @@ public class LibraryServiceImpl implements LibraryService {
     @Override
     public WatchedItemResponse getItemById(String usernameOrEmail, Long itemId) {
         User user = findActiveUser(usernameOrEmail);
+
         WatchedItem item = watchedItemRepository.findByUser_IdAndDeletedFalse(user.getId()).stream()
                 .filter(i -> i.getId().equals(itemId))
                 .findFirst()
@@ -76,12 +79,14 @@ public class LibraryServiceImpl implements LibraryService {
     @Transactional
     public void removeItem(String usernameOrEmail, Long itemId) {
         User user = findActiveUser(usernameOrEmail);
+
         WatchedItem item = watchedItemRepository.findByUser_IdAndDeletedFalse(user.getId()).stream()
                 .filter(i -> i.getId().equals(itemId))
                 .findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("Kütüphane kaydı bulunamadı: id=" + itemId));
 
         Movie movie = item.getMovie();
+
         item.setDeleted(true);
         watchedItemRepository.save(item);
 
@@ -91,23 +96,17 @@ public class LibraryServiceImpl implements LibraryService {
     }
 
     private void recalculateMovieAverageRating(Movie movie) {
-        List<Double> ratings = watchedItemRepository.findAll().stream()
-                .filter(i -> !i.isDeleted()
-                        && i.getMovie() != null
-                        && i.getMovie().getId().equals(movie.getId())
-                        && i.getMyRating() != null)
-                .map(WatchedItem::getMyRating)
-                .toList();
+        Double average = watchedItemRepository.findAverageRatingByMovieId(movie.getId());
 
-        if (ratings.isEmpty()) {
+        if (average == null) {
             movie.setAverageRating(null);
         } else {
-            double avg = ratings.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
-            double rounded = BigDecimal.valueOf(avg)
+            double rounded = BigDecimal.valueOf(average)
                     .setScale(1, RoundingMode.HALF_UP)
                     .doubleValue();
             movie.setAverageRating(rounded);
         }
+
         movieRepository.save(movie);
     }
 
