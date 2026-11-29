@@ -12,14 +12,18 @@ import com.cinevault.cinevault_be.exceptions.DuplicateResourceException;
 import com.cinevault.cinevault_be.exceptions.ResourceNotFoundException;
 import com.cinevault.cinevault_be.mapper.UserMapper;
 import com.cinevault.cinevault_be.repository.UserRepository;
+import com.cinevault.cinevault_be.security.JwtService;
 import com.cinevault.cinevault_be.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -31,6 +35,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Override
     @Transactional
@@ -46,7 +51,7 @@ public class AuthServiceImpl implements AuthService {
         User user = userMapper.toEntity(request, encodedPassword);
         User saved = userRepository.save(user);
 
-        String token = generatePlaceholderToken(saved);
+        String token = generateTokenForUser(saved);
         return userMapper.toAuthResponse(token, saved);
     }
 
@@ -59,7 +64,7 @@ public class AuthServiceImpl implements AuthService {
             throw new BusinessRuleException("Geçersiz kullanıcı bilgileri veya şifre");
         }
 
-        String token = generatePlaceholderToken(user);
+        String token = generateTokenForUser(user);
         return userMapper.toAuthResponse(token, user);
     }
 
@@ -105,7 +110,16 @@ public class AuthServiceImpl implements AuthService {
                 .or(() -> userRepository.findByEmail(identifier).filter(u -> !u.isDeleted()));
     }
 
-    private String generatePlaceholderToken(User user) {
-        return "jwt-pending:" + user.getUsername() + ":" + UUID.randomUUID();
+    private String generateTokenForUser(User user) {
+        String roleName = user.getRole() != null ? user.getRole().name() : "USER";
+        String authority = roleName.startsWith("ROLE_") ? roleName : "ROLE_" + roleName;
+
+        UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()
+                .username(user.getUsername())
+                .password(user.getPasswordHash())
+                .authorities(List.of(new SimpleGrantedAuthority(authority)))
+                .build();
+
+        return jwtService.generateToken(userDetails);
     }
 }
