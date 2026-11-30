@@ -108,9 +108,7 @@ public class LibraryServiceImpl implements LibraryService {
     }
 
     private User findActiveUser(String usernameOrEmail) {
-        return userRepository.findByUsername(usernameOrEmail)
-                .filter(u -> !u.isDeleted())
-                .or(() -> userRepository.findByEmail(usernameOrEmail).filter(u -> !u.isDeleted()))
+        return userRepository.findActiveByIdentifier(usernameOrEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Kullanıcı bulunamadı: " + usernameOrEmail));
     }
 

@@ -13,6 +13,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByResetToken(String resetToken);
 
     boolean existsByEmail(String email);
-    
+
     boolean existsByUsername(String username);
+
+    default Optional<User> findActiveByIdentifier(String identifier) {
+        return findByUsername(identifier)
+                .filter(user -> !user.isDeleted())
+                .or(() -> findByEmail(identifier).filter(user -> !user.isDeleted()));
+    }
 }

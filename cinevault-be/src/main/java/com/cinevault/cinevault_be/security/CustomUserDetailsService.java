@@ -19,11 +19,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
-        User user = userRepository.findByUsername(identifier)
-                .filter(u -> !u.isDeleted())
-                .or(() -> userRepository.findByEmail(identifier).filter(u -> !u.isDeleted()))
+        User user = userRepository.findActiveByIdentifier(identifier)
                 .orElseThrow(() -> new UsernameNotFoundException("Kullanıcı bulunamadı: " + identifier));
 
+        return toUserDetails(user);
+    }
+
+    public UserDetails toUserDetails(User user) {
         String roleName = user.getRole() != null ? user.getRole().name() : "USER";
         String authority = roleName.startsWith("ROLE_") ? roleName : "ROLE_" + roleName;
 
