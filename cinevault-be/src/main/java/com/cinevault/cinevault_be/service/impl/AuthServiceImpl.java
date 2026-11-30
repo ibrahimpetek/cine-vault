@@ -14,8 +14,11 @@ import com.cinevault.cinevault_be.exceptions.ResourceNotFoundException;
 import com.cinevault.cinevault_be.mapper.UserMapper;
 import com.cinevault.cinevault_be.repository.UserRepository;
 import com.cinevault.cinevault_be.security.JwtService;
+import com.cinevault.cinevault_be.security.TokenHasher;
 import com.cinevault.cinevault_be.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,8 +29,8 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -37,6 +40,9 @@ public class AuthServiceImpl implements AuthService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+
+    @Value("${app.dev.log-reset-token:false}")
+    private boolean logResetToken;
 
     @Override
     @Transactional
@@ -82,16 +88,24 @@ public class AuthServiceImpl implements AuthService {
         userRepository.findByEmail(request.getEmail())
                 .filter(user -> !user.isDeleted())
                 .ifPresent(user -> {
-                    user.setResetToken(UUID.randomUUID().toString());
+                    String rawToken = TokenHasher.generateToken();
+
+                    user.setResetToken(TokenHasher.sha256Hex(rawToken));
                     user.setResetTokenExpiry(Instant.now().plus(30, ChronoUnit.MINUTES));
                     userRepository.save(user);
+
+                    if (logResetToken) {
+                        log.info("[DEV] RESET-TOKEN user={} token={}", user.getUsername(), rawToken);
+                    }
                 });
     }
 
     @Override
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
-        User user = userRepository.findByResetToken(request.getToken())
+        String tokenHash = TokenHasher.sha256Hex(request.getToken());
+
+        User user = userRepository.findByResetToken(tokenHash)
                 .filter(u -> !u.isDeleted())
                 .orElseThrow(() -> new BusinessRuleException("Geçersiz şifre sıfırlama kodu"));
 

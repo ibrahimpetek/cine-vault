@@ -35,6 +35,7 @@ services:
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       TMDB_READ_ACCESS_TOKEN: ${TMDB_READ_ACCESS_TOKEN:-}
       TMDB_BASE_URL: ${TMDB_BASE_URL:-https://api.themoviedb.org/3}
+      LOG_RESET_TOKEN: ${LOG_RESET_TOKEN:-false}
     ports:
       - "${BACKEND_PORT:-9090}:9090"
 
