@@ -67,12 +67,7 @@ public class LibraryServiceImpl implements LibraryService {
     @Override
     public WatchedItemResponse getItemById(String usernameOrEmail, Long itemId) {
         User user = findActiveUser(usernameOrEmail);
-
-        WatchedItem item = watchedItemRepository.findByUser_IdAndDeletedFalse(user.getId()).stream()
-                .filter(i -> i.getId().equals(itemId))
-                .findFirst()
-                .orElseThrow(() -> new ResourceNotFoundException("Kütüphane kaydı bulunamadı: id=" + itemId));
-
+        WatchedItem item = findUserItem(user.getId(), itemId);
         return watchedItemMapper.toResponse(item);
     }
 
@@ -80,11 +75,7 @@ public class LibraryServiceImpl implements LibraryService {
     @Transactional
     public void removeItem(String usernameOrEmail, Long itemId) {
         User user = findActiveUser(usernameOrEmail);
-
-        WatchedItem item = watchedItemRepository.findByUser_IdAndDeletedFalse(user.getId()).stream()
-                .filter(i -> i.getId().equals(itemId))
-                .findFirst()
-                .orElseThrow(() -> new ResourceNotFoundException("Kütüphane kaydı bulunamadı: id=" + itemId));
+        WatchedItem item = findUserItem(user.getId(), itemId);
 
         Movie movie = item.getMovie();
 
@@ -94,6 +85,11 @@ public class LibraryServiceImpl implements LibraryService {
         if (movie != null) {
             recalculateMovieAverageRating(movie);
         }
+    }
+
+    private WatchedItem findUserItem(Long userId, Long itemId) {
+        return watchedItemRepository.findByIdAndUser_IdAndDeletedFalse(itemId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Kütüphane kaydı bulunamadı: id=" + itemId));
     }
 
     private void recalculateMovieAverageRating(Movie movie) {
