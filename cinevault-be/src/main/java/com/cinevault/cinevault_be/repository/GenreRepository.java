@@ -12,8 +12,4 @@ public interface GenreRepository extends JpaRepository<Genre, Long> {
     Optional<Genre> findBySlug(String slug);
 
     List<Genre> findAllByDeletedFalse();
-
-    boolean existsByNameIgnoreCase(String name);
-    
-    boolean existsBySlug(String slug);
 }

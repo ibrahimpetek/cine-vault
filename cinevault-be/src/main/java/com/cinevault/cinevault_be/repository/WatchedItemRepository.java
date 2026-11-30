@@ -17,11 +17,7 @@ public interface WatchedItemRepository extends JpaRepository<WatchedItem, Long> 
 
     Optional<WatchedItem> findByIdAndUser_IdAndDeletedFalse(Long id, Long userId);
 
-    Optional<WatchedItem> findByUser_IdAndMovie_IdAndDeletedFalse(Long userId, Long movieId);
-
     Optional<WatchedItem> findByUser_IdAndMovie_Id(Long userId, Long movieId);
-
-    boolean existsByUser_IdAndMovie_IdAndDeletedFalse(Long userId, Long movieId);
 
     @Query("""
             select avg(w.myRating)

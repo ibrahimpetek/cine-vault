@@ -6,9 +6,7 @@ import java.util.List;
 
 public interface MovieRepository extends JpaRepository<Movie, Long> {
 
-    List<Movie> findByTitleContainingIgnoreCaseAndDeletedFalse(String title);
-
     List<Movie> findAllByDeletedFalse();
-    
+
     List<Movie> findByGenres_IdAndDeletedFalse(Long genreId);
 }
