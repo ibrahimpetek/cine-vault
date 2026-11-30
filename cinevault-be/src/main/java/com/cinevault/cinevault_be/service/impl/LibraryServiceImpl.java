@@ -37,8 +37,9 @@ public class LibraryServiceImpl implements LibraryService {
         Movie movie = findActiveMovie(request.getMovieId());
 
         WatchedItem item = watchedItemRepository
-                .findByUser_IdAndMovie_IdAndDeletedFalse(user.getId(), movie.getId())
+                .findByUser_IdAndMovie_Id(user.getId(), movie.getId())
                 .map(existing -> {
+                    existing.setDeleted(false);
                     watchedItemMapper.updateEntity(existing, request);
                     return existing;
                 })
