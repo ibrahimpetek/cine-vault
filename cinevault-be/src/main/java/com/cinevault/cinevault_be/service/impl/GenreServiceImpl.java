@@ -25,9 +25,24 @@ public class GenreServiceImpl implements GenreService {
     @Override
     @Transactional
     public GenreResponse create(GenreRequest request) {
-        if (genreRepository.existsByNameIgnoreCase(request.getName())
-                || genreRepository.existsBySlug(request.getSlug())) {
+        Genre byName = genreRepository.findByNameIgnoreCase(request.getName()).orElse(null);
+        Genre bySlug = genreRepository.findBySlug(request.getSlug()).orElse(null);
+
+        boolean activeConflict = (byName != null && !byName.isDeleted())
+                || (bySlug != null && !bySlug.isDeleted());
+        if (activeConflict) {
             throw new DuplicateResourceException("Bu tür adı veya slug zaten mevcut");
+        }
+
+        if (byName != null && bySlug != null && !byName.getId().equals(bySlug.getId())) {
+            throw new DuplicateResourceException("Bu tür adı ve slug farklı silinmiş kayıtlarla çakışıyor");
+        }
+
+        Genre existingDeleted = byName != null ? byName : bySlug;
+        if (existingDeleted != null) {
+            existingDeleted.setDeleted(false);
+            genreMapper.updateEntity(existingDeleted, request);
+            return genreMapper.toResponse(genreRepository.save(existingDeleted));
         }
 
         Genre genre = genreMapper.toEntity(request);
@@ -54,10 +69,11 @@ public class GenreServiceImpl implements GenreService {
         Genre genre = findActiveGenre(id);
 
         boolean nameTaken = genreRepository.findByNameIgnoreCase(request.getName())
-                .filter(existing -> !existing.isDeleted() && !existing.getId().equals(id))
+                .filter(existing -> !existing.getId().equals(id))
                 .isPresent();
+
         boolean slugTaken = genreRepository.findBySlug(request.getSlug())
-                .filter(existing -> !existing.isDeleted() && !existing.getId().equals(id))
+                .filter(existing -> !existing.getId().equals(id))
                 .isPresent();
 
         if (nameTaken || slugTaken) {
