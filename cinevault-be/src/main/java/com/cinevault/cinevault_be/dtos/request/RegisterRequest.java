@@ -22,7 +22,7 @@ public class RegisterRequest {
     private String email;
 
     @NotBlank(message = "Şifre boş olamaz")
-    @Size(min = 6, max = 100, message = "Şifre en az 6 karakter olmalıdır")
+    @Size(min = 8, max = 100, message = "Şifre 8-100 karakter olmalıdır")
     private String password;
     
 }

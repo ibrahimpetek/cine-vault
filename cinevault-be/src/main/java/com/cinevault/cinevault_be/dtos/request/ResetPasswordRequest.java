@@ -15,7 +15,7 @@ public class ResetPasswordRequest {
     private String token;
 
     @NotBlank(message = "Yeni şifre boş olamaz")
-    @Size(min = 6, max = 100, message = "Şifre en az 6 karakter olmalıdır")
+    @Size(min = 8, max = 100, message = "Şifre 8-100 karakter olmalıdır")
     private String newPassword;
     
 }
