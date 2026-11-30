@@ -28,7 +28,7 @@ public class User extends BaseEntity {
     @Column(unique = true, nullable = false, length = 50)
     private String username;
 
-    @Column(name = "password_hash",nullable = false)
+    @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
     @Column(name = "profile_photo_url")
@@ -36,9 +36,9 @@ public class User extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private Role role=Role.ROLE_USER;
+    private Role role = Role.ROLE_USER;
 
-    @Column(name = "reset-token")
+    @Column(name = "reset_token")
     private String resetToken;
 
     @Column(name = "reset_token_expiry")
