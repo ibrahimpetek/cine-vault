@@ -51,7 +51,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public List<MovieResponse> getByGenreId(Long genreId) {
-        return movieRepository.findByGenres_IdAndDeletedFalse(genreId).stream()
+        return movieRepository.findActiveByGenreId(genreId).stream()
                 .map(movieMapper::toResponse)
                 .toList();
     }
