@@ -2,6 +2,7 @@ package com.cinevault.cinevault_be.client;
 
 import com.cinevault.cinevault_be.config.TmdbProperties;
 import com.cinevault.cinevault_be.exceptions.ExternalServiceException;
+import com.cinevault.cinevault_be.exceptions.ResourceNotFoundException;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.extern.slf4j.Slf4j;
@@ -47,6 +48,21 @@ public class TmdbClient {
         return get("/search/movie", params, SearchPayload.class);
     }
 
+    public SearchPayload getPopular(int page) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("page", page);
+        params.put("language", properties.getLanguage());
+        return get("/movie/popular", params, SearchPayload.class);
+    }
+
+    public DetailPayload getMovie(long tmdbId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("language", properties.getLanguage());
+        params.put("append_to_response", "videos");
+        params.put("include_video_language", "tr,en");
+        return get("/movie/" + tmdbId, params, DetailPayload.class);
+    }
+
     private <T> T get(String path, Map<String, Object> queryParams, Class<T> type) {
         boolean useBearer = hasText(properties.getReadAccessToken());
         if (!useBearer && !hasText(properties.getApiKey())) {
@@ -82,6 +98,9 @@ public class TmdbClient {
         } catch (RestClientResponseException ex) {
             int status = ex.getStatusCode().value();
             log.warn("TMDB isteği başarısız: HTTP {}", status);
+            if (status == 404) {
+                throw new ResourceNotFoundException("TMDB'de film bulunamadı");
+            }
             if (status == 401) {
                 throw new ExternalServiceException("TMDB anahtarı geçersiz");
             }
@@ -115,5 +134,35 @@ public class TmdbClient {
             @JsonProperty("poster_path") String posterPath,
             @JsonProperty("vote_average") Double voteAverage
     ) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record DetailPayload(
+            Long id,
+            String title,
+            @JsonProperty("original_title") String originalTitle,
+            String tagline,
+            String overview,
+            @JsonProperty("release_date") String releaseDate,
+            Integer runtime,
+            @JsonProperty("poster_path") String posterPath,
+            @JsonProperty("backdrop_path") String backdropPath,
+            @JsonProperty("vote_average") Double voteAverage,
+            @JsonProperty("vote_count") Integer voteCount,
+            List<GenrePayload> genres,
+            VideosPayload videos
+    ) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record GenrePayload(Integer id, String name) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record VideosPayload(List<VideoPayload> results) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record VideoPayload(String key, String site, String type, Boolean official) {
     }
 }

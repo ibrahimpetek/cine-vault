@@ -1,4 +1,3 @@
-
 package com.cinevault.cinevault_be.config;
 
 import lombok.Getter;
@@ -17,4 +16,5 @@ public class TmdbProperties {
     private String baseUrl = "https://api.themoviedb.org/3";
     private String language = "tr-TR";
     private String imageBaseUrl = "https://image.tmdb.org/t/p/w500";
+    private String backdropBaseUrl = "https://image.tmdb.org/t/p/w1280";
 }
