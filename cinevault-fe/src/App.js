@@ -1,28 +1,26 @@
-import { useEffect, useState } from 'react';
-import { Alert, Container, Spinner } from 'react-bootstrap';
-import { API_URL } from './config';
+import { Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
+import ProtectedRoute from './auth/ProtectedRoute';
+import AppNavbar from './components/AppNavbar';
+import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import NotFoundPage from './pages/NotFoundPage';
+import ProfilePage from './pages/ProfilePage';
+import RegisterPage from './pages/RegisterPage';
 
 export default function App() {
-  const [state, setState] = useState({ loading: true, error: null, count: 0 });
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/movies`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((movies) => setState({ loading: false, error: null, count: movies.length }))
-      .catch((err) => setState({ loading: false, error: err.message, count: 0 }));
-  }, []);
-
   return (
-    <Container className="py-5">
-      <h1 className="mb-4">CineVault</h1>
-      {state.loading && <Spinner animation="border" />}
-      {!state.loading && !state.error && (
-        <Alert variant="success">Backend bağlantısı çalışıyor ({state.count} film)</Alert>
-      )}
-      {state.error && <Alert variant="danger">Backend'e ulaşılamadı: {state.error}</Alert>}
-    </Container>
+    <AuthProvider>
+      <AppNavbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/giris" element={<LoginPage />} />
+        <Route path="/kayit" element={<RegisterPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/profil" element={<ProfilePage />} />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </AuthProvider>
   );
 }
