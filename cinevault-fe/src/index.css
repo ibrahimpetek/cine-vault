@@ -17,3 +17,10 @@ body {
   overflow: hidden;
   min-height: 2.6em;
 }
+
+.movie-hero {
+  background-color: #212529;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
