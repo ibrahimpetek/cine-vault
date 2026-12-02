@@ -10,8 +10,9 @@ import lombok.Getter;
 @Builder
 @AllArgsConstructor
 public class MovieResponse {
-    
+
     private final Long id;
+    private final Long tmdbId;
     private final String title;
     private final String description;
     private final LocalDate releaseDate;

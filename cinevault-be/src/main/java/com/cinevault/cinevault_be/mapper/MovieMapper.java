@@ -58,6 +58,7 @@ public class MovieMapper {
         return MovieResponse.builder()
                 .id(movie.getId())
                 .title(movie.getTitle())
+                .tmdbId(movie.getTmdbId())
                 .description(movie.getDescription())
                 .releaseDate(movie.getReleaseDate())
                 .durationMinutes(movie.getDurationMinutes())

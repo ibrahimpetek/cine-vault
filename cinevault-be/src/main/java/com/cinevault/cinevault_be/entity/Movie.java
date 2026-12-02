@@ -26,6 +26,9 @@ public class Movie extends BaseEntity {
 
     @Column(nullable = false, length = 200)
     private String title;
+    
+    @Column(name = "tmdb_id", unique = true)
+    private Long tmdbId;
 
     @Column(columnDefinition = "TEXT")
     private String description;

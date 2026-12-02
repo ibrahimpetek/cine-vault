@@ -1,9 +1,11 @@
 package com.cinevault.cinevault_be.controller;
 
+import com.cinevault.cinevault_be.dtos.request.TmdbLibraryRequest;
 import com.cinevault.cinevault_be.dtos.request.WatchedItemRequest;
 import com.cinevault.cinevault_be.dtos.response.WatchedItemResponse;
 import com.cinevault.cinevault_be.enums.WatchStatus;
 import com.cinevault.cinevault_be.service.LibraryService;
+import com.cinevault.cinevault_be.service.TmdbLibraryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,6 +28,7 @@ import java.util.List;
 public class LibraryController {
 
     private final LibraryService libraryService;
+    private final TmdbLibraryService tmdbLibraryService;
 
     @PostMapping
     public ResponseEntity<WatchedItemResponse> upsertItem(
@@ -33,6 +36,15 @@ public class LibraryController {
             @Valid @RequestBody WatchedItemRequest request
     ) {
         WatchedItemResponse response = libraryService.upsertItem(principal.getName(), request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping("/tmdb")
+    public ResponseEntity<WatchedItemResponse> addTmdbItem(
+            Principal principal,
+            @Valid @RequestBody TmdbLibraryRequest request
+    ) {
+        WatchedItemResponse response = tmdbLibraryService.addToLibrary(principal.getName(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
