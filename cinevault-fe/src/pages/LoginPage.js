@@ -7,6 +7,7 @@ export default function LoginPage() {
   const { login, isAuthenticated } = useAuth();
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || '/';
+  const notice = location.state?.message;
 
   const [form, setForm] = useState({ identifier: '', password: '' });
   const [error, setError] = useState(null);
@@ -42,6 +43,7 @@ export default function LoginPage() {
           <Card className="shadow-sm">
             <Card.Body className="p-4">
               <h2 className="h4 mb-4">Giriş yap</h2>
+              {notice && !error && <Alert variant="success">{notice}</Alert>}
               {error && <Alert variant="danger">{error}</Alert>}
               <Form onSubmit={handleSubmit} noValidate>
                 <Form.Group className="mb-3" controlId="identifier">
@@ -56,7 +58,7 @@ export default function LoginPage() {
                   />
                   <Form.Control.Feedback type="invalid">{fieldErrors.identifier}</Form.Control.Feedback>
                 </Form.Group>
-                <Form.Group className="mb-4" controlId="password">
+                <Form.Group className="mb-2" controlId="password">
                   <Form.Label>Şifre</Form.Label>
                   <Form.Control
                     type="password"
@@ -68,6 +70,11 @@ export default function LoginPage() {
                   />
                   <Form.Control.Feedback type="invalid">{fieldErrors.password}</Form.Control.Feedback>
                 </Form.Group>
+                <div className="text-end mb-4">
+                  <Link to="/sifremi-unuttum" className="small">
+                    Şifremi unuttum
+                  </Link>
+                </div>
                 <Button type="submit" className="w-100" disabled={submitting}>
                   {submitting ? <Spinner size="sm" animation="border" /> : 'Giriş yap'}
                 </Button>
