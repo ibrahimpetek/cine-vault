@@ -24,3 +24,10 @@ body {
   background-position: center;
   color: #fff;
 }
+
+.review-snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

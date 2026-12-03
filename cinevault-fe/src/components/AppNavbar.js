@@ -23,13 +23,16 @@ export default function AppNavbar() {
             <Nav.Link as={NavLink} to="/" end>
               Keşfet
             </Nav.Link>
+            {isAuthenticated && (
+              <Nav.Link as={NavLink} to="/profil">
+                Kütüphanem
+              </Nav.Link>
+            )}
           </Nav>
           <Nav className="align-items-md-center gap-md-2">
             {loading ? null : isAuthenticated ? (
               <>
-                <Nav.Link as={NavLink} to="/profil">
-                  {user.username}
-                </Nav.Link>
+                <Navbar.Text className="me-md-2">{user.username}</Navbar.Text>
                 <Button variant="outline-light" size="sm" onClick={handleLogout}>
                   Çıkış
                 </Button>
